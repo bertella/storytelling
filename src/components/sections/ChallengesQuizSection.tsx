@@ -16,6 +16,9 @@ import { UserMode } from '../../types/lab';
 
 const PDF_DOWNLOAD_URL = '/assets/aistudio/STORYTELLING_WITH_DATA-ESPA_OL_ada9ca6b.pdf';
 const PDF_DOWNLOAD_FILENAME = 'Storytelling-with-Data-Espanol.pdf';
+const PDF_ARCHIVE_NAME = 'STORYTELLING_WITH_DATA-ESPA_OL_ada9ca6b.pdf';
+const APPS_SCRIPT_ENDPOINT =
+  'https://script.google.com/macros/s/AKfycbyvbXhw3azac4ywZIUSA4Pz0QW7xGCjkxgzX7aVyhg4iNfLqcK4P9YSuB3h2fXWQok/exec';
 const LEAD_STORAGE_KEY = 'data_storytelling_lab_pdf_lead_v1';
 
 interface QuizOption {
@@ -268,6 +271,28 @@ export const ChallengesQuizSection: React.FC<ChallengesQuizSectionProps> = ({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isRewardModalOpen]);
 
+  const logPdfDownloadToSheets = (nombre: string, email: string) => {
+    try {
+      void fetch(APPS_SCRIPT_ENDPOINT, {
+        method: 'POST',
+        mode: 'no-cors',
+        keepalive: true,
+        headers: {
+          'Content-Type': 'text/plain;charset=utf-8',
+        },
+        body: JSON.stringify({
+          nombre: nombre.trim() || 'Anónimo',
+          email: email.trim(),
+          archivo: PDF_ARCHIVE_NAME,
+        }),
+      }).catch(() => {
+        // Ignorar errores de red para no afectar la descarga del PDF
+      });
+    } catch {
+      // Ignorar errores sincrónicos para no bloquear la descarga del PDF
+    }
+  };
+
   const triggerPdfDownload = () => {
     const link = document.createElement('a');
     link.href = PDF_DOWNLOAD_URL;
@@ -312,6 +337,7 @@ export const ChallengesQuizSection: React.FC<ChallengesQuizSectionProps> = ({
       // Ignore storage errors
     }
 
+    logPdfDownloadToSheets(trimmedName, trimmedEmail);
     triggerPdfDownload();
   };
 
@@ -774,6 +800,7 @@ export const ChallengesQuizSection: React.FC<ChallengesQuizSectionProps> = ({
                         download={PDF_DOWNLOAD_FILENAME}
                         target="_blank"
                         rel="noopener noreferrer"
+                        onClick={() => logPdfDownloadToSheets(leadName, leadEmail)}
                         className="inline-flex items-center gap-2 rounded-lg bg-emerald-700 px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-emerald-800"
                       >
                         <Download className="h-4 w-4" />
