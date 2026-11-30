@@ -52,13 +52,13 @@ export const PrinciplesAndColorSection: React.FC<PrinciplesAndColorSectionProps>
             }`}
           >
             <span
-              className={`font-mono text-[10px] font-bold uppercase ${
-                tab === t.id ? 'text-blue-700' : 'text-slate-400'
+              className={`font-mono text-xs font-bold uppercase ${
+                tab === t.id ? 'text-blue-700' : 'text-slate-600'
               }`}
             >
               {t.step}
             </span>
-            <p className="mt-0.5 text-xs font-bold">{t.label}</p>
+            <p className="mt-0.5 text-sm font-bold">{t.label}</p>
           </button>
         ))}
       </div>

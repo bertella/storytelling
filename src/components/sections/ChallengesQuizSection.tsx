@@ -272,6 +272,8 @@ export const ChallengesQuizSection: React.FC<ChallengesQuizSectionProps> = ({
   }, [isRewardModalOpen]);
 
   const logPdfDownloadToSheets = (nombre: string, email: string) => {
+    const cleanName = nombre.trim() || 'Anónimo';
+    const cleanEmail = email.trim();
     try {
       void fetch(APPS_SCRIPT_ENDPOINT, {
         method: 'POST',
@@ -281,8 +283,10 @@ export const ChallengesQuizSection: React.FC<ChallengesQuizSectionProps> = ({
           'Content-Type': 'text/plain;charset=utf-8',
         },
         body: JSON.stringify({
-          nombre: nombre.trim() || 'Anónimo',
-          email: email.trim(),
+          nombre: cleanName,
+          email: cleanEmail,
+          NOMBRE: cleanName,
+          EMAIL: cleanEmail,
           archivo: PDF_ARCHIVE_NAME,
         }),
       }).catch(() => {
@@ -485,7 +489,7 @@ export const ChallengesQuizSection: React.FC<ChallengesQuizSectionProps> = ({
                       <span aria-hidden="true" className="text-slate-300">
                         ·
                       </span>
-                      <span className="font-mono text-[11px] font-semibold text-slate-500 uppercase">
+                      <span className="font-mono text-xs font-semibold text-slate-600 uppercase">
                         Selección múltiple
                       </span>
                     </>
@@ -549,10 +553,10 @@ export const ChallengesQuizSection: React.FC<ChallengesQuizSectionProps> = ({
                       className={`flex w-full items-start justify-between gap-3 rounded-lg border p-3.5 text-left text-xs sm:text-sm transition ${rowClass}`}
                     >
                       <div className="flex items-start gap-2.5">
-                        <span className="mt-0.5 font-mono text-xs font-bold text-slate-500">
+                        <span className="mt-0.5 font-mono text-xs font-bold text-slate-600">
                           {opt.id}.
                         </span>
-                        <span className="leading-snug">{opt.label}</span>
+                        <span className="leading-snug font-medium">{opt.label}</span>
                       </div>
 
                       {q.multiple && (
@@ -573,7 +577,7 @@ export const ChallengesQuizSection: React.FC<ChallengesQuizSectionProps> = ({
 
               {q.multiple && (
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-xs text-slate-600">
                     Selecciona todas las opciones que correspondan y luego comprueba tu respuesta.
                   </p>
                   <button
@@ -697,7 +701,7 @@ export const ChallengesQuizSection: React.FC<ChallengesQuizSectionProps> = ({
                       Nombre y apellido
                     </label>
                     <div className="relative">
-                      <User className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                      <User className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-500" />
                       <input
                         id="reward-lead-name"
                         type="text"
@@ -709,7 +713,7 @@ export const ChallengesQuizSection: React.FC<ChallengesQuizSectionProps> = ({
                           if (formError) setFormError(null);
                         }}
                         placeholder="Ej. María González"
-                        className="w-full rounded-lg border border-slate-300 bg-white py-2.5 pr-3 pl-9 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-700 focus:ring-2 focus:ring-blue-700/20 focus:outline-none"
+                        className="w-full rounded-lg border border-slate-300 bg-white py-2.5 pr-3 pl-9 text-sm text-slate-900 placeholder:text-slate-500 focus:border-blue-700 focus:ring-2 focus:ring-blue-700/20 focus:outline-none"
                       />
                     </div>
                   </div>
@@ -722,7 +726,7 @@ export const ChallengesQuizSection: React.FC<ChallengesQuizSectionProps> = ({
                       Correo electrónico
                     </label>
                     <div className="relative">
-                      <Mail className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                      <Mail className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-500" />
                       <input
                         id="reward-lead-email"
                         type="email"
@@ -734,7 +738,7 @@ export const ChallengesQuizSection: React.FC<ChallengesQuizSectionProps> = ({
                           if (formError) setFormError(null);
                         }}
                         placeholder="tu.nombre@empresa.com"
-                        className="w-full rounded-lg border border-slate-300 bg-white py-2.5 pr-3 pl-9 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-700 focus:ring-2 focus:ring-blue-700/20 focus:outline-none"
+                        className="w-full rounded-lg border border-slate-300 bg-white py-2.5 pr-3 pl-9 text-sm text-slate-900 placeholder:text-slate-500 focus:border-blue-700 focus:ring-2 focus:ring-blue-700/20 focus:outline-none"
                       />
                     </div>
                   </div>

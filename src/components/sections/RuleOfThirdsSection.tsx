@@ -658,7 +658,7 @@ export const RuleOfThirdsSection: React.FC = () => {
               </div>
             </div>
 
-            <p className="mt-2.5 text-xs text-slate-500">
+            <p className="mt-2.5 text-xs text-slate-600">
               {mode === 'photo'
                 ? 'Haz clic sobre los puntos del encuadre o en la lista lateral para inspeccionar cómo la grilla distribuye la atención.'
                 : 'Haz clic en cualquier bloque del tablero para ver el orden de lectura ejecutiva y por qué el tercio inferior derecho queda libre.'}
@@ -668,7 +668,7 @@ export const RuleOfThirdsSection: React.FC = () => {
           {/* Right Inspection Deck (4 cols) */}
           <div className="flex flex-col justify-between gap-4 lg:col-span-4">
             <div className="space-y-2">
-              <p className="font-mono text-[11px] font-semibold text-slate-500 uppercase">
+              <p className="font-mono text-xs font-semibold text-slate-600 uppercase">
                 Zonas en {mode === 'photo' ? 'Fotografía' : 'Dashboard BI'}
               </p>
               <div className="space-y-1.5">
@@ -687,8 +687,8 @@ export const RuleOfThirdsSection: React.FC = () => {
                     >
                       <span className="font-semibold">{z.title}</span>
                       <span
-                        className={`shrink-0 font-mono text-[11px] font-bold ${
-                          isActive ? 'text-blue-700' : 'text-slate-400'
+                        className={`shrink-0 font-mono text-xs font-bold ${
+                          isActive ? 'text-blue-700' : 'text-slate-600'
                         }`}
                       >
                         {z.order}
@@ -701,7 +701,7 @@ export const RuleOfThirdsSection: React.FC = () => {
 
             {/* Selected Zone Explanation */}
             <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 space-y-2.5">
-              <div className="flex items-center gap-2 text-[11px] text-slate-500">
+              <div className="flex items-center gap-2 text-xs text-slate-600">
                 <span className="font-mono font-bold text-blue-700 uppercase">
                   {currentDetail.order}
                 </span>
@@ -711,10 +711,10 @@ export const RuleOfThirdsSection: React.FC = () => {
               <h3 className="font-display text-sm font-bold text-slate-900">
                 {currentDetail.title}
               </h3>
-              <p className="text-xs leading-relaxed text-slate-700">{currentDetail.summary}</p>
+              <p className="text-xs leading-relaxed text-slate-800">{currentDetail.summary}</p>
               <div className="border-t border-slate-200 pt-2.5">
-                <p className="text-[11px] font-bold text-slate-900">¿Por qué funciona?</p>
-                <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                <p className="text-xs font-bold text-slate-900">¿Por qué funciona?</p>
+                <p className="mt-1 text-xs leading-relaxed text-slate-700">
                   {currentDetail.whyItWorks}
                 </p>
               </div>

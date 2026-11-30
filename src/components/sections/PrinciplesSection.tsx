@@ -55,7 +55,7 @@ export const PrinciplesSection: React.FC<PrinciplesSectionProps> = ({
                 <div className="flex items-center gap-2.5 min-w-0">
                   <span
                     className={`font-mono text-xs font-bold shrink-0 ${
-                      active ? 'text-blue-700' : 'text-slate-400'
+                      active ? 'text-blue-700' : 'text-slate-600'
                     }`}
                   >
                     0{item.order}
@@ -98,7 +98,7 @@ export const PrinciplesSection: React.FC<PrinciplesSectionProps> = ({
             {/* Business Example & Tool Tip */}
             <div className="grid grid-cols-1 gap-3 rounded-lg border border-slate-200 bg-slate-50 p-4 md:grid-cols-2">
               <div>
-                <p className="text-[11px] font-bold text-slate-500 uppercase">
+                <p className="text-xs font-bold text-slate-600 uppercase">
                   Ejemplo empresarial
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-slate-800">
@@ -106,7 +106,7 @@ export const PrinciplesSection: React.FC<PrinciplesSectionProps> = ({
                 </p>
               </div>
               <div className="border-t border-slate-200 pt-3 md:border-t-0 md:border-l md:pt-0 md:pl-4">
-                <p className="text-[11px] font-bold text-blue-800 uppercase">
+                <p className="text-xs font-bold text-blue-800 uppercase">
                   Aplicación Google Sheets / Tableau
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-slate-700">

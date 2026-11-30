@@ -4,12 +4,39 @@
   --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Escala tipográfica más cómoda y legible */
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.55;
+  --text-sm: 1rem;
+  --text-sm--line-height: 1.6;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.65;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.45;
+  --text-xl: 1.375rem;
+  --text-xl--line-height: 1.35;
+  --text-2xl: 1.625rem;
+  --text-2xl--line-height: 1.28;
+  --text-3xl: 2rem;
+  --text-3xl--line-height: 1.2;
+
+  /* Mayor contraste en neutros de lectura sin alterar ejemplos didácticos con slate-400 */
+  --color-slate-500: #4b5a70;
+  --color-slate-600: #364357;
+  --color-slate-700: #233043;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+  }
+
+  body {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: #0f172a;
   }
 
   h1, h2, h3, h4 {

@@ -129,7 +129,7 @@ export const ChartMappingSection: React.FC<ChartMappingSectionProps> = ({
               >
                 <span
                   className={`font-mono text-xs font-bold ${
-                    active ? 'text-blue-700' : 'text-slate-400'
+                    active ? 'text-blue-700' : 'text-slate-600'
                   }`}
                 >
                   Objetivo {obj.num}

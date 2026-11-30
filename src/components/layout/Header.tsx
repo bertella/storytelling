@@ -24,13 +24,13 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onSelectSection }
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900 text-white">
             <BarChart3 className="h-4 w-4" />
           </div>
-          <span className="font-display text-sm font-extrabold tracking-tight text-slate-900 whitespace-nowrap sm:text-base">
+          <span className="font-display text-base font-extrabold tracking-tight text-slate-900 whitespace-nowrap sm:text-lg">
             DATA STORYTELLING LAB
           </span>
         </div>
 
         {/* Zone 2: Single-line navigation links */}
-        <nav aria-label="Secciones principales" className="hidden items-center gap-0.5 xl:flex">
+        <nav aria-label="Secciones principales" className="hidden items-center gap-1 xl:flex">
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
             return (
@@ -38,10 +38,10 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onSelectSection }
                 key={item.id}
                 type="button"
                 onClick={() => onSelectSection(item.id)}
-                className={`rounded-md px-2 py-1.5 text-[12.5px] font-medium whitespace-nowrap transition ${
+                className={`rounded-md px-2.5 py-1.5 text-[13.5px] font-semibold whitespace-nowrap transition ${
                   isActive
                     ? 'bg-slate-900 text-white'
-                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                    : 'text-slate-700 hover:bg-slate-100 hover:text-slate-950'
                 }`}
               >
                 {item.label}
