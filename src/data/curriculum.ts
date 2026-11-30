@@ -1,50 +1,10 @@
 import {
   BeforeAfterCase,
-  ClassTimeBlock,
   DashboardQuestion,
   DashboardRecord,
   LabDataset,
   PrincipleItem,
 } from '../types/lab';
-
-export const CLASS_TIME_BLOCKS: ClassTimeBlock[] = [
-  {
-    id: 'tb-1',
-    label: '1. Inicio e Historia (Comparación + Playfair, Nightingale y Minard)',
-    category: 'Demostración',
-    sectionId: 'intro-history',
-    suggestedMinutes: 25,
-    teacherCue:
-      'Abra comparando el gráfico malo vs. bueno y luego recorra la evolución histórica deteniéndose en las 6 variables de Minard (1869).',
-  },
-  {
-    id: 'tb-2',
-    label: '2. Principios, Teoría del Color y Laboratorio Unificado',
-    category: 'Aprendizaje',
-    sectionId: 'principles-color',
-    suggestedMinutes: 35,
-    teacherCue:
-      'Recorra los pilares de Storytelling with Data, muestre accesibilidad/daltonismo y manipule en vivo eje Y, ruido y paletas en el laboratorio unificado.',
-  },
-  {
-    id: 'tb-3',
-    label: '3. Elección del gráfico (Mapeo analítico + Antes y después)',
-    category: 'Aprendizaje',
-    sectionId: 'chart-selection',
-    suggestedMinutes: 30,
-    teacherCue:
-      'Muestre qué gráfico responde a cada objetivo (incluyendo Cascada y Treemap) y contraste los 6 casos reales de Antes y después.',
-  },
-  {
-    id: 'tb-4',
-    label: '4. Diseño de Dashboards orientados al negocio + Exploración en vivo',
-    category: 'Práctica',
-    sectionId: 'dashboards',
-    suggestedMinutes: 30,
-    teacherCue:
-      'Explique usuario, jerarquía y métricas accionables (Sheets → Looker Studio/Tableau) y luego filtre el dashboard de Andes Commerce en vivo.',
-  },
-];
 
 export const STORYTELLING_PRINCIPLES: PrincipleItem[] = [
   {

@@ -8,5 +8,6 @@ coverage/
 .env
 .env.*
 !.env.example
-public/assets/aistudio/
+public/assets/aistudio/*
+!public/assets/aistudio/STORYTELLING_WITH_DATA-ESPA_OL_ada9ca6b.pdf
 .aistudio/

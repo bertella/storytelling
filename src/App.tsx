@@ -3,11 +3,10 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState } from 'react';
 import { motion } from 'motion/react';
 import { Header } from './components/layout/Header';
-import { ScheduleDrawer } from './components/layout/ScheduleDrawer';
 import { SubToolbar } from './components/layout/SubToolbar';
+import { ChallengesQuizSection } from './components/sections/ChallengesQuizSection';
 import { ChartSelectionSection } from './components/sections/ChartSelectionSection';
 import { DashboardsModuleSection } from './components/sections/DashboardsModuleSection';
 import { IntroAndHistorySection } from './components/sections/IntroAndHistorySection';
@@ -18,8 +17,6 @@ import { LabSectionId } from './types/lab';
 export default function App() {
   const {
     state,
-    effectiveTimeBlocks,
-    totalClassMinutes,
     setMode,
     setActiveSection,
     answerPrinciple,
@@ -27,12 +24,11 @@ export default function App() {
     answerMappingQuestion,
     answerDashboardDesign,
     answerDashboardQuestion,
-    updateTimeBlockMinutes,
-    resetTimeBlocks,
+    answerQuizQuestion,
+    checkQuizQuestion,
+    resetQuiz,
     resetAll,
   } = useLabState();
-
-  const [isScheduleOpen, setIsScheduleOpen] = useState(false);
 
   const goToSection = (section: LabSectionId) => {
     setActiveSection(section);
@@ -41,12 +37,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
-      <Header
-        activeSection={state.activeSection}
-        onSelectSection={goToSection}
-        totalClassMinutes={totalClassMinutes}
-        onOpenSchedule={() => setIsScheduleOpen(true)}
-      />
+      <Header activeSection={state.activeSection} onSelectSection={goToSection} />
 
       <SubToolbar
         mode={state.mode}
@@ -95,22 +86,23 @@ export default function App() {
               dashboardAnswers={state.dashboardAnswers}
               onAnswerDesign={answerDashboardDesign}
               onAnswerDashboard={answerDashboardQuestion}
-              onNextSection={() => goToSection('intro-history')}
+              onNextSection={() => goToSection('challenges')}
+            />
+          )}
+
+          {state.activeSection === 'challenges' && (
+            <ChallengesQuizSection
+              mode={state.mode}
+              answers={state.quizAnswers}
+              checked={state.quizChecked}
+              onSelectAnswer={answerQuizQuestion}
+              onCheckQuestion={checkQuizQuestion}
+              onResetQuiz={resetQuiz}
+              onBackToStart={() => goToSection('intro-history')}
             />
           )}
         </motion.div>
       </main>
-
-      <ScheduleDrawer
-        isOpen={isScheduleOpen}
-        onClose={() => setIsScheduleOpen(false)}
-        mode={state.mode}
-        blocks={effectiveTimeBlocks}
-        totalMinutes={totalClassMinutes}
-        onUpdateMinutes={updateTimeBlockMinutes}
-        onResetDefaults={resetTimeBlocks}
-        onNavigateSection={goToSection}
-      />
     </div>
   );
 }

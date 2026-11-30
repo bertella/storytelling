@@ -4,16 +4,8 @@ export type LabSectionId =
   | 'intro-history'
   | 'principles-color'
   | 'chart-selection'
-  | 'dashboards';
-
-export interface ClassTimeBlock {
-  id: string;
-  label: string;
-  category: 'Aprendizaje' | 'Demostración' | 'Práctica';
-  sectionId: LabSectionId;
-  suggestedMinutes: number;
-  teacherCue: string;
-}
+  | 'dashboards'
+  | 'challenges';
 
 export interface PrincipleItem {
   id: string;
@@ -112,5 +104,6 @@ export interface LabState {
   mappingAnswers: Record<string, string>;
   dashboardDesignAnswers: Record<string, string>;
   dashboardAnswers: Record<string, string>;
-  customTimeBlocks: Record<string, number>;
+  quizAnswers: Record<string, string[]>;
+  quizChecked: Record<string, boolean>;
 }

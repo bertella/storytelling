@@ -1,5 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { CLASS_TIME_BLOCKS } from '../data/curriculum';
+import { useCallback, useEffect, useState } from 'react';
 import { LabSectionId, LabState, UserMode } from '../types/lab';
 
 const STORAGE_KEY = 'data_storytelling_lab_v1';
@@ -12,7 +11,8 @@ const INITIAL_STATE: LabState = {
   mappingAnswers: {},
   dashboardDesignAnswers: {},
   dashboardAnswers: {},
-  customTimeBlocks: {},
+  quizAnswers: {},
+  quizChecked: {},
 };
 
 function normalizeSectionId(raw?: string): LabSectionId {
@@ -33,6 +33,8 @@ function normalizeSectionId(raw?: string): LabSectionId {
     case 'dashboard':
     case 'dashboards':
       return 'dashboards';
+    case 'challenges':
+      return 'challenges';
     default:
       return 'intro-history';
   }
@@ -107,16 +109,30 @@ export function useLabState() {
     }));
   }, []);
 
-  const updateTimeBlockMinutes = useCallback((blockId: string, minutes: number) => {
-    const clamped = Math.max(5, Math.min(60, Math.round(minutes)));
+  const answerQuizQuestion = useCallback(
+    (questionId: string, selectedIds: string[], autoCheck: boolean) => {
+      setState((prev) => ({
+        ...prev,
+        quizAnswers: { ...prev.quizAnswers, [questionId]: selectedIds },
+        quizChecked: autoCheck ? { ...prev.quizChecked, [questionId]: true } : prev.quizChecked,
+      }));
+    },
+    [],
+  );
+
+  const checkQuizQuestion = useCallback((questionId: string) => {
     setState((prev) => ({
       ...prev,
-      customTimeBlocks: { ...prev.customTimeBlocks, [blockId]: clamped },
+      quizChecked: { ...prev.quizChecked, [questionId]: true },
     }));
   }, []);
 
-  const resetTimeBlocks = useCallback(() => {
-    setState((prev) => ({ ...prev, customTimeBlocks: {} }));
+  const resetQuiz = useCallback(() => {
+    setState((prev) => ({
+      ...prev,
+      quizAnswers: {},
+      quizChecked: {},
+    }));
   }, []);
 
   const resetAll = useCallback(() => {
@@ -128,24 +144,8 @@ export function useLabState() {
     }
   }, []);
 
-  const effectiveTimeBlocks = useMemo(
-    () =>
-      CLASS_TIME_BLOCKS.map((b) => ({
-        ...b,
-        minutes: state.customTimeBlocks[b.id] ?? b.suggestedMinutes,
-      })),
-    [state.customTimeBlocks],
-  );
-
-  const totalClassMinutes = useMemo(
-    () => effectiveTimeBlocks.reduce((sum, b) => sum + b.minutes, 0),
-    [effectiveTimeBlocks],
-  );
-
   return {
     state,
-    effectiveTimeBlocks,
-    totalClassMinutes,
     setMode,
     setActiveSection,
     answerPrinciple,
@@ -153,8 +153,9 @@ export function useLabState() {
     answerMappingQuestion,
     answerDashboardDesign,
     answerDashboardQuestion,
-    updateTimeBlockMinutes,
-    resetTimeBlocks,
+    answerQuizQuestion,
+    checkQuizQuestion,
+    resetQuiz,
     resetAll,
   };
 }

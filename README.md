@@ -2,12 +2,13 @@
 
 Laboratorio visual e interactivo de Business Analytics en español para clases virtuales, inspirado en *Storytelling with Data* (Cole Nussbaumer Knaflic) y orientado al flujo de trabajo con Google Sheets, Looker Studio y Tableau.
 
-## Módulos de la experiencia (120 minutos)
+## Módulos de la experiencia
 
 1. **Inicio e Historia**: comparación visual inicial y línea de tiempo histórica con láminas originales (Nippur, Nicole Oresme, John Snow, William Playfair, Florence Nightingale y Charles Joseph Minard).
-2. **Principios y Color**: los 8 principios de Storytelling with Data, psicología y teoría del color, simulador de daltonismo y laboratorio interactivo unificado (estructura, eje Y, ruido, paletas y contraste).
+2. **Principios y Color**: los 8 principios de Storytelling with Data, psicología y teoría del color, simulador de daltonismo, laboratorio interactivo unificado, la regla de los tercios y adaptación a la audiencia.
 3. **Elección del gráfico**: mapeo por objetivo analítico (incluyendo Cascada y Treemap) y galería *Antes y después*.
 4. **Dashboards**: principios de diseño orientados al negocio y exploración en vivo del dashboard empresarial de Andes Commerce S.A.
+5. **Desafíos**: quiz de 10 preguntas de selección simple y múltiple sobre fundamentos de visualización y análisis predictivo con Vista de Instructor y explicaciones.
 
 ## Desarrollo local
 

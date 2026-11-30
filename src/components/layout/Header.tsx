@@ -1,12 +1,10 @@
 import React from 'react';
-import { BarChart3, Clock } from 'lucide-react';
+import { BarChart3 } from 'lucide-react';
 import { LabSectionId } from '../../types/lab';
 
 interface HeaderProps {
   activeSection: LabSectionId;
   onSelectSection: (section: LabSectionId) => void;
-  totalClassMinutes: number;
-  onOpenSchedule: () => void;
 }
 
 const NAV_ITEMS: { id: LabSectionId; label: string }[] = [
@@ -14,14 +12,10 @@ const NAV_ITEMS: { id: LabSectionId; label: string }[] = [
   { id: 'principles-color', label: '2. Principios y Color' },
   { id: 'chart-selection', label: '3. Elección del gráfico' },
   { id: 'dashboards', label: '4. Dashboards' },
+  { id: 'challenges', label: '5. Desafíos' },
 ];
 
-export const Header: React.FC<HeaderProps> = ({
-  activeSection,
-  onSelectSection,
-  totalClassMinutes,
-  onOpenSchedule,
-}) => {
+export const Header: React.FC<HeaderProps> = ({ activeSection, onSelectSection }) => {
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-xs">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
@@ -55,16 +49,6 @@ export const Header: React.FC<HeaderProps> = ({
             );
           })}
         </nav>
-
-        {/* Zone 3: 1 Primary CTA */}
-        <button
-          type="button"
-          onClick={onOpenSchedule}
-          className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-blue-700 px-3.5 py-2 text-xs font-semibold text-white whitespace-nowrap transition hover:bg-blue-800 sm:text-sm"
-        >
-          <Clock className="h-4 w-4" />
-          <span>Clase · {totalClassMinutes} min</span>
-        </button>
       </div>
 
       {/* Tablet / Laptop horizontal section strip */}
