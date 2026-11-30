@@ -1,0 +1,6 @@
+{
+  "name": "Analítica Viva — Business Analytics",
+  "description": "Plataforma educativa interactiva de Business Analytics para clases virtuales con Google Sheets y Tableau: visualización efectiva, arquitectura de datos, storytelling analítico y toma de decisiones.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
