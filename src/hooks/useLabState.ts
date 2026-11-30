@@ -12,9 +12,6 @@ const INITIAL_STATE: LabState = {
   mappingAnswers: {},
   dashboardDesignAnswers: {},
   dashboardAnswers: {},
-  challengeAnswers: {},
-  challengeConclusionDraft: '',
-  challengeDecisionDraft: '',
   customTimeBlocks: {},
 };
 
@@ -36,10 +33,6 @@ function normalizeSectionId(raw?: string): LabSectionId {
     case 'dashboard':
     case 'dashboards':
       return 'dashboards';
-    case 'prediction':
-      return 'prediction';
-    case 'challenge':
-      return 'challenge';
     default:
       return 'intro-history';
   }
@@ -114,20 +107,6 @@ export function useLabState() {
     }));
   }, []);
 
-  const answerChallengeStep = useCallback((stepId: string, optionId: string) => {
-    setState((prev) => ({
-      ...prev,
-      challengeAnswers: { ...prev.challengeAnswers, [stepId]: optionId },
-    }));
-  }, []);
-
-  const updateChallengeDrafts = useCallback(
-    (patch: Partial<Pick<LabState, 'challengeConclusionDraft' | 'challengeDecisionDraft'>>) => {
-      setState((prev) => ({ ...prev, ...patch }));
-    },
-    [],
-  );
-
   const updateTimeBlockMinutes = useCallback((blockId: string, minutes: number) => {
     const clamped = Math.max(5, Math.min(60, Math.round(minutes)));
     setState((prev) => ({
@@ -174,8 +153,6 @@ export function useLabState() {
     answerMappingQuestion,
     answerDashboardDesign,
     answerDashboardQuestion,
-    answerChallengeStep,
-    updateChallengeDrafts,
     updateTimeBlockMinutes,
     resetTimeBlocks,
     resetAll,

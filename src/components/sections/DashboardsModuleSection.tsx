@@ -88,7 +88,7 @@ export const DashboardsModuleSection: React.FC<DashboardsModuleSectionProps> = (
             onClick={onNextSection}
             className="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-slate-800"
           >
-            <span>Ir a Predicción</span>
+            <span>Volver al Inicio e Historia</span>
             <ArrowRight className="h-4 w-4" />
           </button>
         )}

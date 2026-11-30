@@ -3,7 +3,6 @@ import {
   ClassTimeBlock,
   DashboardQuestion,
   DashboardRecord,
-  FinalChallengeStep,
   LabDataset,
   PrincipleItem,
 } from '../types/lab';
@@ -14,7 +13,7 @@ export const CLASS_TIME_BLOCKS: ClassTimeBlock[] = [
     label: '1. Inicio e Historia (Comparación + Playfair, Nightingale y Minard)',
     category: 'Demostración',
     sectionId: 'intro-history',
-    suggestedMinutes: 20,
+    suggestedMinutes: 25,
     teacherCue:
       'Abra comparando el gráfico malo vs. bueno y luego recorra la evolución histórica deteniéndose en las 6 variables de Minard (1869).',
   },
@@ -23,7 +22,7 @@ export const CLASS_TIME_BLOCKS: ClassTimeBlock[] = [
     label: '2. Principios, Teoría del Color y Laboratorio Unificado',
     category: 'Aprendizaje',
     sectionId: 'principles-color',
-    suggestedMinutes: 25,
+    suggestedMinutes: 35,
     teacherCue:
       'Recorra los pilares de Storytelling with Data, muestre accesibilidad/daltonismo y manipule en vivo eje Y, ruido y paletas en el laboratorio unificado.',
   },
@@ -32,7 +31,7 @@ export const CLASS_TIME_BLOCKS: ClassTimeBlock[] = [
     label: '3. Elección del gráfico (Mapeo analítico + Antes y después)',
     category: 'Aprendizaje',
     sectionId: 'chart-selection',
-    suggestedMinutes: 20,
+    suggestedMinutes: 30,
     teacherCue:
       'Muestre qué gráfico responde a cada objetivo (incluyendo Cascada y Treemap) y contraste los 6 casos reales de Antes y después.',
   },
@@ -41,27 +40,9 @@ export const CLASS_TIME_BLOCKS: ClassTimeBlock[] = [
     label: '4. Diseño de Dashboards orientados al negocio + Exploración en vivo',
     category: 'Práctica',
     sectionId: 'dashboards',
-    suggestedMinutes: 25,
+    suggestedMinutes: 30,
     teacherCue:
       'Explique usuario, jerarquía y métricas accionables (Sheets → Looker Studio/Tableau) y luego filtre el dashboard de Andes Commerce en vivo.',
-  },
-  {
-    id: 'tb-5',
-    label: '5. Del Dashboard a la Predicción (Pipeline + StreamNow)',
-    category: 'Aprendizaje',
-    sectionId: 'prediction',
-    suggestedMinutes: 15,
-    teacherCue:
-      'Presente las 6 etapas iterativas del pipeline y resuelva el costo del error (Precisión vs. Recall) con la matriz de confusión de StreamNow.',
-  },
-  {
-    id: 'tb-6',
-    label: '6. Desafío final integrador (Auditoría visual + Caso comercial)',
-    category: 'Práctica',
-    sectionId: 'challenge',
-    suggestedMinutes: 15,
-    teacherCue:
-      'Auditen primero el tablero mal diseñado y cierren eligiendo el gráfico en Tableau y redactando la decisión ejecutiva para Andes Commerce.',
   },
 ];
 
@@ -556,67 +537,5 @@ export const DASHBOARD_QUESTIONS: DashboardQuestion[] = [
     correctId: 'b',
     explanation:
       'La jerarquía visual sigue el flujo de pensamiento ejecutivo: de lo general (KPIs) a lo temporal y al desglose regional accionable.',
-  },
-];
-
-export const FINAL_CHALLENGE_DATA = [
-  { segment: 'Norte · Retail Propio', revQ2: 420, revQ3: 452, discountPct: 6.4, marginPct: 24.3, csat: 4.5 },
-  { segment: 'Centro · E-commerce', revQ2: 495, revQ3: 558, discountPct: 10.8, marginPct: 21.2, csat: 4.4 },
-  { segment: 'Cuyo · E-commerce', revQ2: 215, revQ3: 244, discountPct: 9.8, marginPct: 21.4, csat: 4.4 },
-  { segment: 'Sur · Distribuidores B2B', revQ2: 640, revQ3: 412, discountPct: 26.5, marginPct: 6.4, csat: 2.9 },
-  { segment: 'Centro · Retail Propio', revQ2: 580, revQ3: 585, discountPct: 7.0, marginPct: 23.6, csat: 4.3 },
-];
-
-export const FINAL_CHALLENGE_STEPS: FinalChallengeStep[] = [
-  {
-    id: 'fc-1',
-    stepNumber: 1,
-    title: 'Identificar el hallazgo más importante',
-    prompt:
-      'La dirección está confundida porque las ventas digitales crecieron, pero el beneficio total cayó. Al analizar los datos de la tabla superior, ¿cuál es el hallazgo central?',
-    options: [
-      { id: 'a', label: 'Todos los canales bajaron su margen de forma pareja por inflación de costos.' },
-      { id: 'b', label: 'El canal Sur · Distribuidores B2B perdió $228 k (-35,6 %) en ventas y cayó al 6,4 % de margen pese a otorgar descuentos del 26,5 %.' },
-      { id: 'c', label: 'E-commerce tiene margen demasiado bajo y frena la rentabilidad.' },
-    ],
-    correctId: 'b',
-    feedbackCorrect:
-      'Hallazgo certero. Aislaste la anomalía exacta: mientras Retail y E-commerce crecen con márgenes >21 %, Sur B2B concentra la caída de ingresos, rentabilidad y CSAT.',
-    feedbackIncorrect:
-      'Observa las cifras de Sur · Distribuidores B2B frente a los demás segmentos: es el único con descuento récord (26,5 %) y margen desplomado (6,4 %).',
-  },
-  {
-    id: 'fc-2',
-    stepNumber: 2,
-    title: 'Seleccionar el gráfico adecuado',
-    prompt:
-      'Debes presentar este hallazgo en Tableau ante el Comité Comercial en 5 minutos. ¿Qué visualización demuestra con mayor claridad la relación entre descuento excesivo y caída de margen sin distorsionar?',
-    options: [
-      { id: 'a', label: 'Gráfico circular (torta) con el porcentaje de ventas de los 5 segmentos.' },
-      { id: 'b', label: 'Gráfico de dispersión (Descuento % vs. Margen %) con los 4 segmentos sanos en gris y Sur · B2B destacado en ámbar con anotación.' },
-      { id: 'c', label: 'Tabla de barras 3D con eje Y comenzando en 20 %.' },
-    ],
-    correctId: 'b',
-    feedbackCorrect:
-      'Excelente selección. La dispersión prueba al instante la relación inversa entre descuento y margen, mientras el color focal dirige la atención al segmento crítico.',
-    feedbackIncorrect:
-      'Una torta no permite comparar márgenes ni relacionar dos variables cuantitativas, y truncar el eje en 20 % ocultaría precisamente el margen del 6,4 %.',
-  },
-  {
-    id: 'fc-3',
-    stepNumber: 3,
-    title: 'Proponer una decisión empresarial',
-    prompt:
-      'Con la evidencia visual sobre la mesa, ¿qué decisión comercial propones aprobar en el comité?',
-    options: [
-      { id: 'a', label: 'Recortar la inversión en E-commerce Centro y Cuyo para ahorrar presupuesto.' },
-      { id: 'b', label: 'Fijar un tope temporal de descuento del 12 % en Sur B2B, auditar sus demoras logísticas (CSAT 2,9) y sostener el impulso en E-commerce.' },
-      { id: 'c', label: 'Aumentar aún más los descuentos en Sur al 35 % para recuperar volumen.' },
-    ],
-    correctId: 'b',
-    feedbackCorrect:
-      'Decisión sólida y basada en datos: corrige el problema raíz en Sur (política de descuentos y nivel de servicio) sin dañar los canales rentables en expansión.',
-    feedbackIncorrect:
-      'Frenar canales con >21 % de margen o profundizar descuentos que ya destruyen rentabilidad agravaría la pérdida neta.',
   },
 ];

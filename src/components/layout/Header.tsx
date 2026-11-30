@@ -14,8 +14,6 @@ const NAV_ITEMS: { id: LabSectionId; label: string }[] = [
   { id: 'principles-color', label: '2. Principios y Color' },
   { id: 'chart-selection', label: '3. Elección del gráfico' },
   { id: 'dashboards', label: '4. Dashboards' },
-  { id: 'prediction', label: '5. Predicción' },
-  { id: 'challenge', label: '6. Desafío final' },
 ];
 
 export const Header: React.FC<HeaderProps> = ({

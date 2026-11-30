@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { AlertTriangle, CheckCircle2, Eye } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, ExternalLink, Eye } from 'lucide-react';
 
 const WHEEL_COLORS = [
   { name: 'Rojo', hex: '#DC2626', type: 'Primario', temp: 'Cálido', comp: 'Verde / Cian' },
@@ -501,6 +501,150 @@ export const ColorTheoryPart: React.FC = () => {
           </div>
         </section>
       </div>
+
+      {/* 7. External Tools for Contrast & Palettes */}
+      <section className="rounded-xl border border-slate-200 bg-white p-6 space-y-5">
+        <div>
+          <p className="font-mono text-xs font-semibold text-blue-700 uppercase">
+            7. Herramientas recomendadas de accesibilidad y paletas
+          </p>
+          <h3 className="mt-1 font-display text-lg font-bold text-slate-900">
+            Validación de contraste WCAG y selección cromática profesional
+          </h3>
+        </div>
+
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+          {/* WebAIM Contrast Checker */}
+          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-5 space-y-4 lg:col-span-7">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <h4 className="font-display text-base font-bold text-slate-900">
+                  WebAIM Contrast Checker
+                </h4>
+                <p className="text-xs text-slate-500">
+                  Verificador estándar de relación de contraste y conformidad WCAG AA / AAA
+                </p>
+              </div>
+              <a
+                href="https://webaim.org/resources/contrastchecker/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-blue-700 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-blue-800"
+              >
+                <span>Abrir WebAIM Contrast Checker</span>
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            </div>
+
+            <div className="space-y-3 text-xs text-slate-700">
+              <div className="rounded-lg border border-slate-200 bg-white p-3.5 space-y-2">
+                <p className="font-bold text-slate-900">Funcionalidad principal</p>
+                <p className="leading-relaxed">
+                  Calcula la relación de contraste entre un color de primer plano y otro de fondo. A
+                  partir de ese cálculo, indica automáticamente si la combinación supera o no los
+                  niveles de conformidad <strong>WCAG AA</strong> y <strong>AAA</strong> para:
+                </p>
+                <ul className="list-disc pl-5 space-y-1 text-slate-700">
+                  <li>Texto normal</li>
+                  <li>Texto grande</li>
+                  <li>
+                    Elementos gráficos y componentes de la interfaz (como iconos o bordes de campos
+                    de formulario)
+                  </li>
+                </ul>
+              </div>
+
+              <div className="rounded-lg border border-slate-200 bg-white p-3.5 space-y-1.5">
+                <p className="font-bold text-slate-900">Características destacadas</p>
+                <p className="leading-relaxed text-slate-600">
+                  Permite introducir colores mediante valores hexadecimales o un selector visual,
+                  ajustar la luminosidad para encontrar combinaciones que cumplan los requisitos de
+                  accesibilidad y trabajar con transparencia (alpha) en el color de primer plano.
+                  También incorpora un cuentagotas para capturar colores de la pantalla y ofrece un
+                  modo de API que devuelve los resultados en formato JSON, además de un bookmarklet
+                  para realizar comprobaciones rápidas desde cualquier página web.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Color Hunt Palette */}
+          <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50/70 p-5 space-y-4 lg:col-span-5">
+            <div className="space-y-4">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <h4 className="font-display text-base font-bold text-slate-900">
+                    Color Hunt · Paleta curada
+                  </h4>
+                  <p className="text-xs text-slate-500">
+                    Escala armónica del azul profundo al magenta para series y énfasis
+                  </p>
+                </div>
+                <a
+                  href="https://colorhunt.co/palette/1d356d52366f86396ec23e73"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 transition hover:bg-slate-100"
+                >
+                  <span>Ver paleta en Color Hunt</span>
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              </div>
+
+              <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
+                <div className="grid grid-cols-4 h-24">
+                  {[
+                    { hex: '#1D356D', role: 'Base / Serie A' },
+                    { hex: '#52366F', role: 'Transición B' },
+                    { hex: '#86396E', role: 'Transición C' },
+                    { hex: '#C23E73', role: 'Foco / Alerta' },
+                  ].map((swatch) => (
+                    <div
+                      key={swatch.hex}
+                      className="flex flex-col justify-end p-2 text-white"
+                      style={{ backgroundColor: swatch.hex }}
+                    >
+                      <span className="font-mono text-[11px] font-bold tracking-tight">
+                        {swatch.hex}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+                <div className="grid grid-cols-4 border-t border-slate-200 bg-white px-2 py-2 text-center text-[10px] font-medium text-slate-600">
+                  <span>Base / Serie A</span>
+                  <span>Transición B</span>
+                  <span>Transición C</span>
+                  <span>Foco / Énfasis</span>
+                </div>
+              </div>
+
+              <p className="text-xs leading-relaxed text-slate-600">
+                Esta paleta progresiva funciona en gráficos secuenciales o de comparación evitando el
+                par clásico rojo/verde. Antes de llevarla a tu dashboard, valida el contraste de
+                etiquetas y ejes en{' '}
+                <a
+                  href="https://webaim.org/resources/contrastchecker/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-blue-700 underline hover:text-blue-900"
+                >
+                  WebAIM Contrast Checker
+                </a>
+                .
+              </p>
+            </div>
+
+            <div className="rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-[11px] text-slate-600">
+              <strong className="text-slate-900">Tip práctico:</strong> copia los códigos{' '}
+              <span className="font-mono text-slate-800">#1D356D</span>,{' '}
+              <span className="font-mono text-slate-800">#52366F</span>,{' '}
+              <span className="font-mono text-slate-800">#86396E</span> y{' '}
+              <span className="font-mono text-slate-800">#C23E73</span> en Looker Studio o Tableau y
+              comprueba su legibilidad sobre fondo blanco.
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 };

@@ -4,9 +4,7 @@ export type LabSectionId =
   | 'intro-history'
   | 'principles-color'
   | 'chart-selection'
-  | 'dashboards'
-  | 'prediction'
-  | 'challenge';
+  | 'dashboards';
 
 export interface ClassTimeBlock {
   id: string;
@@ -106,17 +104,6 @@ export interface DashboardQuestion {
   explanation: string;
 }
 
-export interface FinalChallengeStep {
-  id: string;
-  stepNumber: number;
-  title: string;
-  prompt: string;
-  options: { id: string; label: string }[];
-  correctId: string;
-  feedbackCorrect: string;
-  feedbackIncorrect: string;
-}
-
 export interface LabState {
   mode: UserMode;
   activeSection: LabSectionId;
@@ -125,8 +112,5 @@ export interface LabState {
   mappingAnswers: Record<string, string>;
   dashboardDesignAnswers: Record<string, string>;
   dashboardAnswers: Record<string, string>;
-  challengeAnswers: Record<string, string>;
-  challengeConclusionDraft: string;
-  challengeDecisionDraft: string;
   customTimeBlocks: Record<string, number>;
 }

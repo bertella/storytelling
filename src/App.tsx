@@ -9,11 +9,9 @@ import { Header } from './components/layout/Header';
 import { ScheduleDrawer } from './components/layout/ScheduleDrawer';
 import { SubToolbar } from './components/layout/SubToolbar';
 import { ChartSelectionSection } from './components/sections/ChartSelectionSection';
-import { DashboardDesignAndPredictionSection } from './components/sections/DashboardDesignAndPredictionSection';
 import { DashboardsModuleSection } from './components/sections/DashboardsModuleSection';
 import { IntroAndHistorySection } from './components/sections/IntroAndHistorySection';
 import { PrinciplesAndColorSection } from './components/sections/PrinciplesAndColorSection';
-import { UnifiedChallengeSection } from './components/sections/UnifiedChallengeSection';
 import { useLabState } from './hooks/useLabState';
 import { LabSectionId } from './types/lab';
 
@@ -29,8 +27,6 @@ export default function App() {
     answerMappingQuestion,
     answerDashboardDesign,
     answerDashboardQuestion,
-    answerChallengeStep,
-    updateChallengeDrafts,
     updateTimeBlockMinutes,
     resetTimeBlocks,
     resetAll,
@@ -99,30 +95,7 @@ export default function App() {
               dashboardAnswers={state.dashboardAnswers}
               onAnswerDesign={answerDashboardDesign}
               onAnswerDashboard={answerDashboardQuestion}
-              onNextSection={() => goToSection('prediction')}
-            />
-          )}
-
-          {state.activeSection === 'prediction' && (
-            <DashboardDesignAndPredictionSection
-              mode={state.mode}
-              answers={state.dashboardDesignAnswers}
-              onAnswer={answerDashboardDesign}
-              onNextSection={() => goToSection('challenge')}
-              sectionPart="prediction"
-            />
-          )}
-
-          {state.activeSection === 'challenge' && (
-            <UnifiedChallengeSection
-              mode={state.mode}
-              auditAnswers={state.historyColorAnswers}
-              onAnswerAudit={answerHistoryColor}
-              challengeAnswers={state.challengeAnswers}
-              conclusionDraft={state.challengeConclusionDraft}
-              decisionDraft={state.challengeDecisionDraft}
-              onAnswerStep={answerChallengeStep}
-              onUpdateDrafts={updateChallengeDrafts}
+              onNextSection={() => goToSection('intro-history')}
             />
           )}
         </motion.div>

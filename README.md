@@ -8,8 +8,6 @@ Laboratorio visual e interactivo de Business Analytics en español para clases v
 2. **Principios y Color**: los 8 principios de Storytelling with Data, psicología y teoría del color, simulador de daltonismo y laboratorio interactivo unificado (estructura, eje Y, ruido, paletas y contraste).
 3. **Elección del gráfico**: mapeo por objetivo analítico (incluyendo Cascada y Treemap) y galería *Antes y después*.
 4. **Dashboards**: principios de diseño orientados al negocio y exploración en vivo del dashboard empresarial de Andes Commerce S.A.
-5. **Predicción**: pipeline predictivo iterativo de 6 etapas y análisis de matriz de confusión / costo del error (caso StreamNow).
-6. **Desafío final**: auditoría visual de un tablero defectuoso y resolución del caso comercial con descarga de informe en Markdown.
 
 ## Desarrollo local
 
